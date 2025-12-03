@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Buddy</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f0f1a;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #96c93d);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .header-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .header-text p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Tab Switcher */
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-top: 1rem;
+        }
+
+        .tab {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            background: #1a1a2e;
+            color: #888;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .tab:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        .tab:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tab.active {
+            background: #6366f1;
+            color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: #252540;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            padding: 0 2rem 2rem;
+        }
+
+        .panel {
+            display: none;
+            background: #12121f;
+            border: 1px solid #2a2a4a;
+            border-radius: 16px;
+            min-height: 500px;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        /* Chat Panel */
+        .chat-panel {
+            padding: 1.5rem;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .chat-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .chat-header p {
+            color: #888;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .clear-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid #3a3a5a;
+            border-radius: 8px;
+            color: #888;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .clear-btn:hover {
+            border-color: #6366f1;
+            color: #fff;
+        }
+
+        .messages {
+            min-height: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        .message {
+            background: #1a1a2e;
+            border: 1px solid #2a2a4a;
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .message-content {
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+
+        .message-actions {
+            margin-top: 0.75rem;
+        }
+
+        .add-note-btn {
+            padding: 0.4rem 0.75rem;
+            background: transparent;
+            border: 1px solid #3a3a5a;
+            border-radius: 6px;
+            color: #888;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .add-note-btn:hover {
+            border-color: #6366f1;
+            color: #fff;
+        }
+
+        .message.user {
+            background: #6366f1;
+            border-color: #6366f1;
+        }
+
+        .message.user .message-content {
+            color: #fff;
+        }
+
+        .message.error {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+        }
+
+        .message.error .message-content {
+            color: #ef4444;
+        }
+
+        .message-meta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        /* Input Area */
+        .input-area {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-end;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            background: #1a1a2e;
+            border: 1px solid #2a2a4a;
+            border-radius: 12px;
+            padding: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #6366f1;
+        }
+
+        .input-wrapper textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 0.95rem;
+            resize: none;
+            outline: none;
+            font-family: 'Consolas', 'Monaco', monospace;
+            min-height: 24px;
+            max-height: 120px;
+        }
+
+        .input-wrapper textarea::placeholder {
+            color: #555;
+        }
+
+        .input-hint {
+            text-align: center;
+            color: #555;
+            font-size: 0.8rem;
+            margin-top: 0.75rem;
+        }
+
+        .send-btn {
+            padding: 1rem 1.5rem;
+            background: #6366f1;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .send-btn:hover {
+            background: #5558e3;
+        }
+
+        .send-btn:disabled {
+            background: #3a3a5a;
+            cursor: not-allowed;
+        }
+
+        /* Notes Panel - Notion Style */
+        .notes-panel {
+            display: flex;
+            min-height: 500px;
+        }
+
+        .notes-sidebar {
+            width: 320px;
+            border-right: 1px solid #2a2a4a;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .notes-sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .notes-sidebar-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .new-note-btn {
+            padding: 0.5rem 1rem;
+            background: #6366f1;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .new-note-btn:hover {
+            background: #5558e3;
+        }
+
+        .notes-count {
+            color: #666;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .notes-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .note-item {
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+            transition: background 0.1s;
+        }
+
+        .note-item:hover {
+            background: #1a1a2e;
+        }
+
+        .note-item.active {
+            background: #1a1a2e;
+            border-left: 3px solid #6366f1;
+        }
+
+        .note-item-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #e0e0e0;
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .note-item-meta {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        /* Notion-style Editor */
+        .note-editor {
+            flex: 1;
+            padding: 2rem 3rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #note-editor-inner {
+            display: none; /* toggled by JS */
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .note-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: transparent;
+            border: none;
+            color: #fff;
+            outline: none;
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+
+        .note-title::placeholder {
+            color: #3a3a5a;
+        }
+
+        .note-field {
+            margin-bottom: 1.5rem;
+        }
+
+        .note-field-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .note-subject {
+            background: transparent;
+            border: 1px solid #2a2a4a;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: #888;
+            font-size: 0.9rem;
+            width: 100%;
+            max-width: 300px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .note-subject:focus {
+            border-color: #6366f1;
+            color: #fff;
+        }
+
+        .note-subject::placeholder {
+            color: #444;
+        }
+
+        .note-content {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #c0c0c0;
+            font-size: 1rem;
+            line-height: 1.8;
+            resize: none;
+            outline: none;
+            font-family: inherit;
+            min-height: 250px;
+        }
+
+        .note-content::placeholder {
+            color: #3a3a5a;
+        }
+
+        .note-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #2a2a4a;
+        }
+
+        .save-btn {
+            padding: 0.6rem 1.25rem;
+            background: #6366f1;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .save-btn:hover {
+            background: #5558e3;
+        }
+
+        .delete-btn {
+            padding: 0.6rem 1.25rem;
+            background: #1a1a2e;
+            border: 1px solid #3a3a5a;
+            border-radius: 8px;
+            color: #888;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .empty-state {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        /* Loading Animation */
+        .loading-dots {
+            display: inline-flex;
+            gap: 4px;
+        }
+
+        .loading-dots span {
+            width: 6px;
+            height: 6px;
+            background: #6366f1;
+            border-radius: 50%;
+            animation: bounce 1.4s ease-in-out infinite;
+        }
+
+        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-6px); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a4a;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3a3a5a;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">📚</div>
+        <div class="header-text">
+            <h1>Study Buddy</h1>
+            <p>Chat with your study buddy and keep clean, organized notes in one place.</p>
+            <div class="tabs">
+                <button class="tab active" data-tab="chat" onclick="switchTab('chat')">Chat</button>
+                <button class="tab" data-tab="notes" onclick="switchTab('notes')">Notes</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Chat Panel -->
+        <div class="panel chat-panel active" id="chat-panel">
+            <div class="chat-header">
+                <div>
+                    <h2>Chat</h2>
+                    <p>Ask questions about your courses, assignments, or concepts.</p>
+                </div>
+                <button class="clear-btn" onclick="clearChat()">Clear chat</button>
+            </div>
+
+            <div class="messages" id="messages">
+                <div class="message">
+                    <div class="message-content">
+                        Hi! 👋 I'm Study Buddy. Ask me questions about your courses, assignments, or concepts you're stuck on.
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="question" 
+                        placeholder='Ask a question, like "Can you explain dynamic programming?"'
+                        rows="1"
+                        onkeydown="handleKeydown(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                </div>
+                <button class="send-btn" id="send-btn" onclick="sendQuestion()">
+                    <span>➤</span> Send
+                </button>
+            </div>
+            <div class="input-hint">Press Enter to send. Shift+Enter for a new line.</div>
+        </div>
+
+        <!-- Notes Panel -->
+        <div class="panel notes-panel" id="notes-panel">
+            <div class="notes-sidebar">
+                <div class="notes-sidebar-header">
+                    <h3>Notes</h3>
+                    <button class="new-note-btn" onclick="createNewNote()">New note</button>
+                </div>
+                <div class="notes-count" id="notes-count">0 notes</div>
+                <div class="notes-list" id="notes-list">
+                    <!-- Notes populated dynamically -->
+                </div>
+            </div>
+
+            <div class="note-editor" id="note-editor">
+                <div id="notes-empty" class="empty-state">
+                    Select a note from the left, or create a new one to start writing.
+                </div>
+
+                <div id="note-editor-inner">
+                    <input 
+                        type="text" 
+                        class="note-title" 
+                        id="note-title" 
+                        placeholder="Untitled"
+                        oninput="markDirty()"
+                    >
+                    
+                    <div class="note-field">
+                        <div class="note-field-label">Subject</div>
+                        <input 
+                            type="text" 
+                            class="note-subject" 
+                            id="note-subject" 
+                            placeholder="Add a subject or topic"
+                            oninput="markDirty()"
+                        >
+                    </div>
+
+                    <div class="note-field">
+                        <div class="note-field-label">Content</div>
+                    </div>
+                    <textarea 
+                        class="note-content" 
+                        id="note-content" 
+                        placeholder="Start typing your notes..."
+                        oninput="markDirty()"
+                    ></textarea>
+
+                    <div class="note-actions">
+                        <button class="save-btn" onclick="saveNote()">
+                            <span>💾</span> Save
+                        </button>
+                        <button class="delete-btn" onclick="deleteNote()">
+                            <span>🗑</span> Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <span>Study Buddy prototype • Chat powered by your local backend.</span>
+        <span id="status">Backend connected • <span id="docs-count">0</span> notes loaded</span>
+    </footer>
+
+    <script>
+        // State
+        let notes = JSON.parse(localStorage.getItem('studyBuddyNotes') || '[]');
+        let currentNoteId = null;
+        let isDirty = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNotesList();
+            if (notes.length > 0) {
+                selectNote(notes[0].id);
+            } else {
+                updateEditorVisibility();
+            }
+            checkHealth();
+        });
+
+        async function checkHealth() {
+            try {
+                const response = await fetch('/health');
+                const data = await response.json();
+                document.getElementById('docs-count').textContent = data.documents_loaded;
+            } catch (err) {
+                document.getElementById('status').textContent = 'Backend disconnected';
+            }
+        }
+
+        // Tab switching
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.toggle('active', t.dataset.tab === tab);
+            });
+            document.getElementById('chat-panel').classList.toggle('active', tab === 'chat');
+            document.getElementById('notes-panel').classList.toggle('active', tab === 'notes');
+        }
+
+        // Chat functions
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+        }
+
+        function handleKeydown(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendQuestion();
+            }
+        }
+
+        function addMessage(content, type, meta = {}) {
+            const messagesDiv = document.getElementById('messages');
+            const div = document.createElement('div');
+            div.className = `message ${type}`;
+            
+            let html = `<div class="message-content">${content.replace(/\n/g, '<br>')}</div>`;
+            
+            if (type === 'assistant') {
+                html += `
+                    <div class="message-actions">
+                        <button class="add-note-btn" onclick="addToNotes(this)">Add to notes</button>
+                    </div>
+                `;
+            }
+
+            if (meta.sources && meta.sources.length > 0) {
+                html += `
+                    <div class="message-meta">
+                        <span>📄 ${meta.sources.join(', ')}</span>
+                        <span>🔍 ${meta.pathway || 'rag'}</span>
+                    </div>
+                `;
+            }
+            
+            div.innerHTML = html;
+            messagesDiv.appendChild(div);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function showLoading() {
+            const messagesDiv = document.getElementById('messages');
+            const div = document.createElement('div');
+            div.className = 'message';
+            div.id = 'loading-msg';
+            div.innerHTML = `
+                <div class="message-content">
+                    <span>Thinking</span>
+                    <div class="loading-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            `;
+            messagesDiv.appendChild(div);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function hideLoading() {
+            const loading = document.getElementById('loading-msg');
+            if (loading) loading.remove();
+        }
+
+        async function sendQuestion() {
+            const input = document.getElementById('question');
+            const sendBtn = document.getElementById('send-btn');
+            const question = input.value.trim();
+            
+            if (!question) return;
+            
+            addMessage(question, 'user');
+            input.value = '';
+            input.style.height = 'auto';
+            sendBtn.disabled = true;
+            showLoading();
+
+            try {
+                const response = await fetch('/query', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question })
+                });
+
+                hideLoading();
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    addMessage(error.detail || 'Something went wrong', 'error');
+                } else {
+                    const data = await response.json();
+                    addMessage(data.answer, 'assistant', {
+                        sources: data.sources,
+                        pathway: data.pathway
+                    });
+                }
+            } catch (err) {
+                hideLoading();
+                addMessage('Failed to connect to server. Make sure the backend is running.', 'error');
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        function clearChat() {
+            const messagesDiv = document.getElementById('messages');
+            messagesDiv.innerHTML = `
+                <div class="message">
+                    <div class="message-content">
+                        Hi! 👋 I'm Study Buddy. Ask me questions about your courses, assignments, or concepts you're stuck on.
+                    </div>
+                </div>
+            `;
+        }
+
+        function addToNotes(btn) {
+            const messageContent = btn.closest('.message').querySelector('.message-content').innerText;
+            const note = {
+                id: Date.now(),
+                title: messageContent.substring(0, 50) + (messageContent.length > 50 ? '...' : ''),
+                subject: '',
+                content: messageContent,
+                createdAt: new Date().toISOString()
+            };
+            notes.unshift(note);
+            saveNotesToStorage();
+            renderNotesList();
+            selectNote(note.id);
+            switchTab('notes');
+        }
+
+        // Notes functions
+        function renderNotesList() {
+            const notesList = document.getElementById('notes-list');
+            const notesCount = document.getElementById('notes-count');
+            
+            notesCount.textContent = `${notes.length} note${notes.length !== 1 ? 's' : ''}`;
+            
+            if (notes.length === 0) {
+                notesList.innerHTML = '<div style="color: #555; padding: 1rem;">No notes yet. Create one or add from chat!</div>';
+            } else {
+                notesList.innerHTML = notes.map(note => `
+                    <div class="note-item ${currentNoteId === note.id ? 'active' : ''}" onclick="selectNote(${note.id})">
+                        <div class="note-item-title">${note.title || 'Untitled'}</div>
+                        <div class="note-item-meta">${note.subject || 'No subject'} • ${formatDate(note.createdAt)}</div>
+                    </div>
+                `).join('');
+            }
+
+            updateEditorVisibility();
+        }
+
+        function updateEditorVisibility() {
+            const hasActive = notes.length > 0 && currentNoteId !== null;
+            const editorInner = document.getElementById('note-editor-inner');
+            const emptyState = document.getElementById('notes-empty');
+
+            if (hasActive) {
+                editorInner.style.display = 'flex';
+                emptyState.style.display = 'none';
+            } else {
+                editorInner.style.display = 'none';
+                emptyState.style.display = 'flex';
+            }
+        }
+
+        function formatDate(isoString) {
+            const date = new Date(isoString);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+        }
+
+        function selectNote(id) {
+            if (isDirty && currentNoteId !== id) {
+                // Auto-save before switching
+                saveNote(false);
+            }
+            
+            currentNoteId = id;
+            const note = notes.find(n => n.id === id);
+            
+            if (note) {
+                document.getElementById('note-title').value = note.title || '';
+                document.getElementById('note-subject').value = note.subject || '';
+                document.getElementById('note-content').value = note.content || '';
+            }
+            
+            isDirty = false;
+            renderNotesList();
+        }
+
+        function createNewNote() {
+            const note = {
+                id: Date.now(),
+                title: '',
+                subject: '',
+                content: '',
+                createdAt: new Date().toISOString()
+            };
+            notes.unshift(note);
+            saveNotesToStorage();
+            renderNotesList();
+            selectNote(note.id);
+            document.getElementById('note-title').focus();
+        }
+
+        function markDirty() {
+            isDirty = true;
+        }
+
+        function saveNote(showFeedback = true) {
+            if (!currentNoteId) return;
+            
+            const note = notes.find(n => n.id === currentNoteId);
+            if (note) {
+                note.title = document.getElementById('note-title').value || 'Untitled';
+                note.subject = document.getElementById('note-subject').value;
+                note.content = document.getElementById('note-content').value;
+            }
+            
+            saveNotesToStorage();
+            isDirty = false;
+            renderNotesList();
+        }
+
+        function deleteNote() {
+            if (!currentNoteId) return;
+            
+            if (confirm('Delete this note?')) {
+                notes = notes.filter(n => n.id !== currentNoteId);
+                saveNotesToStorage();
+                
+                if (notes.length > 0) {
+                    selectNote(notes[0].id);
+                } else {
+                    currentNoteId = null;
+                    document.getElementById('note-title').value = '';
+                    document.getElementById('note-subject').value = '';
+                    document.getElementById('note-content').value = '';
+                    renderNotesList();
+                }
+            }
+        }
+
+        function saveNotesToStorage() {
+            localStorage.setItem('studyBuddyNotes', JSON.stringify(notes));
+        }
+    </script>
+</body>
+</html>

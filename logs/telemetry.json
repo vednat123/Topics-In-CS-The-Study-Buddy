@@ -1,0 +1,102 @@
+[
+  {
+    "timestamp": "2025-12-03T03:50:49.065804Z",
+    "pathway": "rag",
+    "latency_ms": 12217.03,
+    "tokens_in": 1812,
+    "tokens_out": 275,
+    "tokens_total": 2087,
+    "success": true,
+    "cost_usd": null
+  },
+  {
+    "timestamp": "2025-12-03T05:11:52.555163Z",
+    "pathway": "rag",
+    "latency_ms": 16372.77,
+    "tokens_in": 1812,
+    "tokens_out": 419,
+    "tokens_total": 2231,
+    "success": true,
+    "cost_usd": null
+  },
+  {
+    "timestamp": "2025-12-03T05:13:33.734622Z",
+    "pathway": "rag",
+    "latency_ms": 15410.34,
+    "tokens_in": 1812,
+    "tokens_out": 606,
+    "tokens_total": 2418,
+    "success": true,
+    "cost_usd": null
+  },
+  {
+    "timestamp": "2025-12-03T05:25:42.579594Z",
+    "pathway": "rag",
+    "latency_ms": 18599.83,
+    "tokens_in": 1815,
+    "tokens_out": 616,
+    "tokens_total": 2431,
+    "success": true,
+    "cost_usd": null
+  },
+  {
+    "timestamp": "2025-12-03T05:41:46.005345Z",
+    "pathway": "rag",
+    "latency_ms": 6850.58,
+    "tokens_in": 1813,
+    "tokens_out": 115,
+    "tokens_total": 1928,
+    "success": true,
+    "cost_usd": null
+  },
+  {
+    "timestamp": "2025-12-03T05:42:38.597932Z",
+    "pathway": "rag",
+    "latency_ms": 11008.11,
+    "tokens_in": 1811,
+    "tokens_out": 455,
+    "tokens_total": 2266,
+    "success": true,
+    "cost_usd": null
+  },
+  {
+    "timestamp": "2025-12-03T05:45:41.595379Z",
+    "pathway": "rag",
+    "latency_ms": 8291.17,
+    "tokens_in": 1811,
+    "tokens_out": 275,
+    "tokens_total": 2086,
+    "success": true,
+    "cost_usd": null
+  },
+  {
+    "timestamp": "2025-12-03T05:48:54.926622Z",
+    "pathway": "rag",
+    "latency_ms": 9028.59,
+    "tokens_in": 1815,
+    "tokens_out": 364,
+    "tokens_total": 2179,
+    "success": true,
+    "cost_usd": null
+  },
+  {
+    "timestamp": "2025-12-03T06:10:37.472074Z",
+    "pathway": "rag",
+    "latency_ms": 17481.94,
+    "tokens_in": 1814,
+    "tokens_out": 440,
+    "tokens_total": 2254,
+    "success": true,
+    "cost_usd": null
+  },
+  {
+    "timestamp": "2025-12-03T06:42:35.665772Z",
+    "pathway": "rag",
+    "latency_ms": 8775.74,
+    "tokens_in": 1812,
+    "tokens_out": 127,
+    "tokens_total": 1939,
+    "success": true,
+    "cost_usd": null
+  }
+]

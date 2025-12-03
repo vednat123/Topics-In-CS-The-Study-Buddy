@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+ollama
+numpy
+python-dotenv
+pydantic
